@@ -45,7 +45,7 @@ export async function POST(request: Request) {
     }
 
     const model = new GoogleGenerativeAI(apiKey).getGenerativeModel({
-      model: "gemini-2.0-flash",
+      model: "gemini-2.5-flash",
     });
 
     const conversation = body.messages
