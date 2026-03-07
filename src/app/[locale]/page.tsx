@@ -8,6 +8,10 @@ import {
 
 import { DevisiaChatbot } from "@/components/chatbot/devisia-chatbot";
 
+type Props = {
+  params: Promise<{ locale: string }>;
+};
+
 const features = [
   {
     title: "Qualification intelligente",
@@ -24,7 +28,7 @@ const features = [
   {
     title: "Pipeline de leads structuré",
     description:
-      "Retrouvez vos leads dans un tableau de bord lisible avec statut, budget et historique conversationnel.",
+      "Retrouver vos leads dans un tableau de bord lisible avec statut, budget et historique conversationnel.",
     icon: ChartColumnIncreasing,
   },
   {
@@ -69,7 +73,10 @@ const pricing = [
   },
 ];
 
-export default function Home() {
+export default async function Home({ params }: Props) {
+  const { locale } = await params;
+  const lang = locale || "fr";
+
   return (
     <main className="pb-16">
       <section className="devisia-container pt-5 sm:pt-6">
