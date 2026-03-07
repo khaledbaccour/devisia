@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #7c3aed;
+  --color-secondary: #a78bfa;
+  --color-accent: #06b6d4;
+  --color-bg: #faf5ff;
+  --color-bg-alt: #f3e8ff;
+  --color-text: #1e1b4b;
+  --color-muted: #4c1d95;
+  --color-surface: #ffffff;
+  --color-border: #ddd6fe;
+}
+
+@theme inline {
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-text);
+  --font-sans: var(--font-open-sans);
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(167, 139, 250, 0.22), transparent 35%),
+    radial-gradient(circle at 88% 5%, rgba(6, 182, 212, 0.16), transparent 35%),
+    var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-open-sans), sans-serif;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-poppins), sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-primary) 26%, white);
+  color: var(--color-text);
+}
+
+.devisia-container {
+  width: min(1120px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.devisia-surface {
+  background: color-mix(in srgb, var(--color-surface) 92%, var(--color-bg-alt));
+  border: 1px solid color-mix(in srgb, var(--color-border) 82%, white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
